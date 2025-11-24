@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OMR MCQ Answer Recorder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <header class="app-header">
+    <h1 class="title">OMR MCQ Answer Recorder</h1>
+    <p class="subhead">Attempt, mark correct answers, and calculate scores — fast and clear.</p>
+  </header>
+
+  <main class="container">
+    <!-- Setup -->
+    <section id="setup" class="card">
+      <h2>Exam setup</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="numQuestions">Number of questions</label>
+          <input type="number" id="numQuestions" min="1" value="10" />
+        </div>
+        <div class="form-group">
+          <label for="numOptions">Options per question</label>
+          <input type="number" id="numOptions" min="2" value="4" />
+        </div>
+        <div class="form-group">
+          <label for="marksPerQuestion">Marks per correct answer</label>
+          <input type="number" id="marksPerQuestion" min="0" step="0.5" value="3" />
+        </div>
+        <div class="form-group">
+          <label for="negativeValue">Negative marks per wrong answer</label>
+          <input type="text" id="negativeValue" value="1/3" />
+          <small>
+            Enter fraction (e.g., 1/3) or decimal (e.g., 0.5). Deduction is exactly this value per wrong.
+          </small>
+        </div>
+      </div>
+      <button id="generateSheet" class="btn primary">Generate MCQ sheet</button>
+    </section>
+
+    <!-- Unified sheet -->
+    <section id="sheetSection" class="card hidden">
+      <h2>MCQ sheet</h2>
+      <p class="muted">Blue = your attempt; Grey = correct answer; Green = correct; Red = wrong.</p>
+      <div id="sheetContainer" class="question-list"></div>
+      <div class="actions">
+        <button id="calculateScore" class="btn success">Calculate score</button>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="resultsSection" class="card hidden">
+      <h2>Result</h2>
+      <div id="resultsBox" class="results-box"></div>
+      <div class="actions">
+        <button id="resetAll" class="btn">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with HTML, CSS, and JavaScript. Neon grid theme for clarity and focus.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
